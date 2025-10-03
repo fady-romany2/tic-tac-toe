@@ -73,6 +73,7 @@ export default function App() {
 
   const [reset, setReset] = useState(false);
   const [selectedType, setselectedType] = useState("o");
+  const [whoTurn, setWhoTurn] = useState("x");
 
   function cancelReset() {
     setReset(!reset);
@@ -90,6 +91,10 @@ export default function App() {
     }
   }
 
+  function whoToPlay(type) {
+    setWhoTurn(type);
+  }
+
   return (
     <div className="bg-[#192a33] w-full min-h-screen flex-col justify-items-center content-center">
       {status !== "notReady" ? (
@@ -98,6 +103,8 @@ export default function App() {
             playerOCount={playerOCount}
             playerXCount={playerXCount}
             rounds={rounds}
+            resetGame={resetGame}
+            whoTurn={whoTurn}
           >
             <GameGrid
               dispatch={dispatch}
@@ -107,6 +114,7 @@ export default function App() {
               cancelReset={cancelReset}
               playerWon={lastPlayerWon}
               comp={comp}
+              whoToPlay={whoToPlay}
             />
           </GamePage>
           {status === "gameFinished" && (

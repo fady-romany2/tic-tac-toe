@@ -1,4 +1,11 @@
-function GamePage({ children, playerOCount, playerXCount, rounds }) {
+function GamePage({
+  children,
+  playerOCount,
+  playerXCount,
+  rounds,
+  whoTurn,
+  resetGame,
+}) {
   return (
     <div className="min-h-screen  flex-col items-center justify-center p-4">
       <div className="flex items-center justify-between mb-12">
@@ -9,10 +16,13 @@ function GamePage({ children, playerOCount, playerXCount, rounds }) {
         </div>
 
         <div className="flex items-center gap-3 bg-[var(--boxBG)] px-6 py-3 rounded-lg h-12 text-gray-300 font-bold text-lg">
-          X TURN
+          {whoTurn} TURN
         </div>
 
-        <button className="bg-[#a3b9c9] hover:bg-[#8fa8bc] transition-colors px-5 py-3 rounded-lg h-12">
+        <button
+          onClick={() => resetGame()}
+          className="bg-[#a3b9c9] hover:bg-[#8fa8bc] transition-colors px-5 py-3 rounded-lg h-12 cursor-pointer"
+        >
           <svg
             className="w-6 h-6 text-[#1a2332]"
             viewBox="0 0 24 24"

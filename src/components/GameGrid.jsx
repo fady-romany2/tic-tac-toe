@@ -6,6 +6,7 @@ export default function GameGrid({
   playerWon,
   cancelReset,
   comp,
+  whoToPlay,
 }) {
   const [occupiedIndexes, setOccupiedIndexes] = useState([]);
   const [xIndexes, setXIndexes] = useState([]);
@@ -69,6 +70,7 @@ export default function GameGrid({
       setplayerTurn("gameOver");
       dispatch({ type: "gameOver", payload: "draw" });
     }
+    whoToPlay(playerTurn);
   }, [oIndexes, xIndexes, occupiedIndexes.length, dispatch, playerTurn]);
 
   function handleIndexes(index) {
