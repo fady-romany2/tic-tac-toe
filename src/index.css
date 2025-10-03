@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --cyan: #30c4be;
+  --orange: #f2b238;
+  --boxBG: #1f3640;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
